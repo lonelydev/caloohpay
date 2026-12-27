@@ -116,6 +116,20 @@ describe('InputValidator', () => {
             expect(() => InputValidator.validateScheduleIds('PXXXXXX,,PYYYYYY'))
                 .toThrow(/position 2/);
         });
+
+        it('should preserve the underlying validation error as the cause', () => {
+            let thrown: unknown;
+            try {
+                InputValidator.validateScheduleIds('PXXXXXX,invalid-id');
+            } catch (error) {
+                thrown = error;
+            }
+
+            expect(thrown).toBeInstanceOf(Error);
+            const cause = (thrown as Error).cause;
+            expect(cause).toBeInstanceOf(Error);
+            expect((thrown as Error).message).toContain((cause as Error).message);
+        });
     });
 
     describe('validateTimezone', () => {

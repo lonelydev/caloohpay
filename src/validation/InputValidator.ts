@@ -134,7 +134,8 @@ export class InputValidator {
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : String(error);
                 throw new Error(
-                    `Invalid schedule ID at position ${index + 1}: ${errorMessage}`
+                    `Invalid schedule ID at position ${index + 1}: ${errorMessage}`,
+                    { cause: error }
                 );
             }
         });
