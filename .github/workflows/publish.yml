@@ -142,8 +142,11 @@ jobs:
       # NPM_TOKEN is a stage-only granular token: it cannot run `npm publish`
       # (npm rejects it with E_STAGE_REQUIRED). A maintainer approves the staged
       # version with 2FA before it goes live.
+      # --ignore-scripts skips prepublishOnly (`npm run verify`): the steps above
+      # already ran tests, lint, typecheck and build, and rebuilding here would
+      # stage a dist/ other than the one "Verify package contents" checked.
       - name: Stage package on npm
-        run: npm stage publish
+        run: npm stage publish --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       
