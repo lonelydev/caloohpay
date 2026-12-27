@@ -49,8 +49,8 @@ The automated publishing workflow (`.github/workflows/publish.yml`) triggers whe
 1. **Trigger**: Publishing a GitHub release
 2. **Tests**: Runs `npm test`, `npm run lint`, `npm run typecheck`
 3. **Build**: Runs `npm run build`
-4. **Stage**: Runs `npm stage publish` with the `NPM_TOKEN` secret. The version is uploaded but not public until a maintainer approves it
-5. **Verification**: Checks package contents before publishing
+4. **Verification**: Checks package contents before staging
+5. **Stage**: Runs `npm stage publish --ignore-scripts` with the `NPM_TOKEN` secret, so the package checked in step 4 is the one staged without running `prepublishOnly` again. The version is uploaded but not public until a maintainer approves it
 
 ### Approving a Staged Release
 
@@ -317,9 +317,9 @@ The token is stage-only and something ran `npm publish`. In CI the workflow must
 
 Check, in order: the `NPM_TOKEN` secret exists (`gh secret list`), the token has not expired (90 day maximum), and it is scoped to `caloohpay` with **Read and write (stage only)**. Create a new token, update the secret, then re-run the failed job (`gh run rerun <run-id> --failed`).
 
-### Workflow fails at "Stage package on npm" with a failing test
+### Workflow fails at "Run tests" with a flaky test
 
-`npm stage publish` runs `npm run verify` (via `prepublishOnly`) again, so a flaky test can fail it after the earlier test step passed. A rerun checks out the same tagged commit, so it only helps for a one-off flake. If it repeats, fix the test on `main`, delete the release and tag (`gh release delete vX.Y.Z --cleanup-tag --yes`), and create the release again on the new `main`. Nothing is published until you approve the staged version, so this is safe.
+The tests run once, in the "Run tests" step, before anything is staged. (The staging step uses `--ignore-scripts`, so `prepublishOnly` does not run them a second time.) A rerun checks out the same tagged commit, so it only helps for a one-off flake. If it repeats, fix the test on `main`, delete the release and tag (`gh release delete vX.Y.Z --cleanup-tag --yes`), and create the release again on the new `main`. Nothing is published until you approve the staged version, so this is safe.
 
 ### The workflow is green but the new version is not on npm
 
