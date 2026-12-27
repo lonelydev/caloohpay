@@ -7,10 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-27
+
+Major release because it requires Node.js 26. The calculation logic, exports and CLI flags are unchanged.
+
 ### Changed
 
 - **BREAKING:** Node.js 26 or later is now required. `package.json` declares `"engines": { "node": ">=26" }`, so npm warns when installing on older versions. CI tests only on Node 26 (the current LTS).
 - `InputValidator.validateScheduleIds` now attaches the original validation error as `cause` when it rethrows. The error message is unchanged.
+
+### Security
+
+- Production dependencies have no known vulnerabilities (`npm audit --omit=dev`). No runtime dependency changed in this release.
+- Development-only dependencies were updated (ESLint 10, `eslint-plugin-security` 4, `@commitlint/config-conventional` 21, `@types/node` 26, `cross-spawn` 7.1.2 and others) to clear advisories. None of them are part of the published package.
+
+### Internal
+
+- The publish workflow stages with `npm stage publish --ignore-scripts`, so tests run once and the build that was checked is the build that is staged.
+- GitHub Actions use `actions/setup-node` v7, and every workflow runs on the current Node LTS.
+- Removed unused ESLint plugins (`eslint-plugin-import`, `eslint-import-resolver-typescript`, `eslint-plugin-simple-import-sort`, `eslint-plugin-unused-imports`).
+- Added troubleshooting for a test failing during a release to `PUBLISHING.md` and the `publish-release` skill.
 
 ## [2.1.1] - 2026-10-10
 
@@ -277,6 +293,8 @@ If you encounter issues with either version:
 
 See the [Development Roadmap](README.md#-development-roadmap) for planned features.
 
+[Unreleased]: https://github.com/lonelydev/caloohpay/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/lonelydev/caloohpay/compare/v2.1.1...v3.0.0
 [2.1.1]: https://github.com/lonelydev/caloohpay/compare/v2.1.0...v2.1.1
 [2.0.0]: https://github.com/lonelydev/caloohpay/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/lonelydev/caloohpay/releases/tag/v1.0.0
