@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING:** Node.js 26 or later is now required. `package.json` declares `"engines": { "node": ">=26" }`, so npm warns when installing on older versions. CI tests only on Node 26 (the current LTS).
+- `InputValidator.validateScheduleIds` now attaches the original validation error as `cause` when it rethrows. The error message is unchanged.
+
 ## [2.1.1] - 2026-10-10
 
 Maintenance release. The calculation logic and public API are unchanged.

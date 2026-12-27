@@ -27,7 +27,7 @@ In many organizations, engineers get compensated for going *on-call outside of w
 
 ## 📋 Prerequisites
 
-- **Node.js** (v14 or higher)
+- **Node.js** (v26 or higher)
 - **npm** or **yarn**
 - **PagerDuty API User Token** ([How to get one](#📟-pagerduty-api-setup))
 
